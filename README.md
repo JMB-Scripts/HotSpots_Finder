@@ -3,6 +3,17 @@
 A PyMOL-integrated hotspot detection and visualization tool designed for protein interface analysis and AI-guided binder design workflows such as RFdiffusion.
 
 ---
+## CHANGES IN v3.7
+  - Run now replaces the previous result instead of merging into it.
+  - All calculations restricted to protein (waters/ligands/ions excluded).
+  - SASA computed once on one clean clone (was twice, inconsistently).
+  - Removed dead code: _project_surface_local, _HYDRO_OBJ, an overwritten
+    score formula, and five unused imports.
+  - One Run code path: the logger is built into run_hs_auto(), replacing the
+    signal disconnect/reconnect patch that duplicated the logic.
+  - Fixed a race where PyMOL's asynchronous command queue could delete the
+    SASA clone after it was recreated, breaking every run after the first.
+  - Output compatible with RFdiffusion-3 and Rfdiffusion-proteina  
 
 ## Overview
 
